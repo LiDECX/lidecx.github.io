@@ -1,525 +1,154 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LiDECX</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09070c">
+  <meta name="description" content="Портфолио.">
+  <title>Михаил · LiDECX</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
     :root {
-      --accent-1: #c084fc;
-      --accent-2: #818cf8;
-      --accent-3: #e879f9;
-      --bg: #0a0410;
-      --glass-bg: rgba(20, 10, 35, 0.65);
-      --border: rgba(192, 132, 252, 0.15);
-      --text: #f5f3ff;
-      --muted: #a78bfa;
-      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+      color-scheme: dark;
+      color: #f3edff;
+      background: #09070c;
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.55;
     }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.5rem;
-      position: relative;
-      overflow-x: hidden;
-      color: var(--text);
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .wrap { width: min(74rem, 92%); margin-inline: auto; }
+    a { color: inherit; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid #c096ff; outline-offset: 3px; }
+    header, footer, .actions, .mast, .section-head {
+      display: flex; align-items: center; flex-wrap: wrap;
     }
-
-    .bg-mesh {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
+    header, footer, .mast, .section-head { justify-content: space-between; gap: .75rem; }
+    header { min-height: 5rem; padding-block: .6rem; }
+    .brand { font-size: 1.3rem; font-weight: 780; letter-spacing: -.055em; }
+    .brand::before { content: "✳"; margin-right: .4em; color: #c096ff; }
+    header a, footer a, summary { display: inline-flex; align-items: center; min-height: 44px; }
+    header a, footer a { font-size: .9rem; }
+    .hero {
+      isolation: isolate; position: relative; overflow: hidden;
+      padding: clamp(1.45rem, 5vw, 4.5rem);
+      border: 1px solid #432854; border-radius: 1.5rem; color: #f9f6ff; background: radial-gradient(ellipse at 87% 45%, #381953 0%, #21112f 32%, #120c1b 74%);
     }
-
-    .bg-stars {
-      position: absolute;
-      inset: -50%;
-      background-image: 
-        radial-gradient(1px 1px at 10% 20%, #fff 100%, transparent),
-        radial-gradient(1.5px 1.5px at 30% 40%, #e879f9 100%, transparent),
-        radial-gradient(1px 1px at 60% 80%, #fff 100%, transparent),
-        radial-gradient(2px 2px at 80% 20%, #c084fc 100%, transparent),
-        radial-gradient(1px 1px at 90% 50%, #fff 100%, transparent),
-        radial-gradient(1.5px 1.5px at 40% 70%, #818cf8 100%, transparent);
-      background-size: 250px 250px;
-      animation: twinkle 5s infinite alternate ease-in-out;
-      opacity: 0.6;
+    .intro { max-width: 39rem; position: relative; }
+    .version, footer { font: .85rem/1.5 ui-monospace, monospace; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(3rem, 8.5vw, 7rem); line-height: 1.08; letter-spacing: -.065em; margin: .1em 0 .24em; }
+    .intro p { max-width: 35em; font-size: clamp(1rem, 1.55vw, 1.18rem); color: #e2dce8; }
+    .channel, .web {
+      display: inline-flex; align-items: center; justify-content: center; gap: .65em;
+      min-height: 44px; padding: .6em 1em; border-radius: .65rem;
+      font-weight: 650; text-decoration: none;
     }
-
-    .bg-mesh::before, .bg-mesh::after, .bg-nebula {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(100px);
-      opacity: 0.5;
+    .channel { background: #ddc8ff; color: #30243c; margin-top: 1.65rem; }
+    .channel:hover { background: #ecdfff; }
+    .amethyst {
+      position: absolute; z-index: -1; pointer-events: none;
+      width: 36%; max-height: 94%; height: auto; right: 3%; top: 50%;
+      transform: translateY(-50%);
     }
-
-    .bg-mesh::before {
-      top: -10%; left: -10%;
-      width: 70%; height: 70%;
-      background: radial-gradient(circle, rgba(192, 132, 252, 0.4), transparent 60%);
-      animation: drift 18s infinite alternate ease-in-out;
+    .projects { padding-block: clamp(2.4rem, 5vw, 4.2rem); }
+    .section-head { margin-bottom: 1.25rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.2; letter-spacing: -.055em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; align-items: start; }
+    article {
+      border: 1px solid #37253f; border-top: 2px solid var(--tone);
+      background: linear-gradient(145deg, #201328, #120e18 76%); padding: clamp(1.15rem, 2vw, 1.65rem);
+      border-radius: 1rem; min-width: 0;
     }
-
-    .bg-mesh::after {
-      bottom: -15%; right: -15%;
-      width: 65%; height: 65%;
-      background: radial-gradient(circle, rgba(232, 121, 249, 0.3), transparent 60%);
-      animation: drift 22s infinite alternate-reverse ease-in-out;
+    h3 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); line-height: 1.25; letter-spacing: -.045em; overflow-wrap: anywhere; }
+    .version { color: #dec2ff; background: #302036; padding: .15em .55em; border-radius: .4rem; }
+    article p { color: #d0bfd9; margin: .9rem 0 0; }
+    summary { cursor: pointer; color: #d6a5ff; gap: .5em; font-size: .9rem; }
+    summary::before { content: "+"; font: 1.1rem monospace; }
+    details[open] summary::before { transform: rotate(45deg); }
+    details p { margin: 0 0 .8rem; }
+    dl { margin: 0 0 1rem; font-size: .85rem; }
+    dl div { display: flex; flex-wrap: wrap; gap: .45em; }
+    dt { color: #b9a2c6; }
+    dd { margin: 0; }
+    .actions { border-top: 1px solid #35243e; padding-top: .9rem; margin-top: .45rem; gap: .4rem 1rem; font-size: .9rem; }
+    .web { color: white; background: #40234e; }
+    .web:hover { background: #613370; }
+    .apk { display: inline-flex; align-items: center; min-height: 44px; }
+    footer { border-top: 1px solid #34243e; color: #c0aaca; padding: 1rem 0; }
+    @media (max-width: 62rem) {
+      .amethyst { width: 29%; right: 0; }
+      .intro { max-width: 74%; }
     }
-
-    .bg-nebula {
-      top: 40%; left: 30%;
-      width: 50%; height: 50%;
-      background: radial-gradient(circle, rgba(129, 140, 248, 0.25), transparent 60%);
-      animation: drift-center 20s infinite alternate ease-in-out;
+    @media (max-width: 40rem) {
+      header { min-height: 4rem; }
+      .amethyst { width: 21%; max-width: 6rem; top: .7rem; right: .6rem; transform: none; }
+      .intro { max-width: none; }
     }
-
-    @keyframes twinkle {
-      0% { opacity: 0.3; transform: scale(1); }
-      100% { opacity: 0.8; transform: scale(1.05); }
-    }
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(6%, 8%) scale(1.15); }
-    }
-    @keyframes drift-center {
-      0% { transform: translate(-5%, -5%) scale(1); }
-      100% { transform: translate(5%, 5%) scale(1.1); }
-    }
-
-    .card {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 420px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(30px);
-      -webkit-backdrop-filter: blur(30px);
-      border-radius: 2.5rem;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      padding: 2.5rem 2rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: border-color 0.4s, box-shadow 0.4s;
-    }
-
-    .card:hover {
-      border-color: rgba(192, 132, 252, 0.3);
-      box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(232, 121, 249, 0.2);
-    }
-
-    .avatar-group {
-      position: relative;
-      margin-bottom: 1.8rem;
-      animation: levitate 5s ease-in-out infinite;
-    }
-
-    @keyframes levitate {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    .avatar-ring {
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--accent-1), var(--accent-3), var(--accent-2), var(--accent-1));
-      filter: blur(14px);
-      opacity: 0.85;
-      animation: rotateGlow 6s linear infinite;
-    }
-
-    @keyframes rotateGlow {
-      to { transform: rotate(360deg); }
-    }
-
-    .avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      position: relative;
-      z-index: 2;
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.8);
-      overflow: hidden;
-      background: #000;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .name {
-      font-size: 2.1rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      background: linear-gradient(to right, #ffffff, var(--accent-1));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.3rem;
-      text-align: center;
-      text-shadow: 0 0 20px rgba(192, 132, 252, 0.3);
-    }
-
-    .username {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--accent-3);
-      background: rgba(192, 132, 252, 0.1);
-      padding: 0.4rem 1.4rem;
-      border-radius: 30px;
-      margin-bottom: 2rem;
-      letter-spacing: 0.5px;
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(232, 121, 249, 0.25);
-      box-shadow: 0 0 15px rgba(232, 121, 249, 0.1);
-    }
-
-    .bio-panel {
-      width: 100%;
-      background: rgba(10, 5, 20, 0.4);
-      border-radius: 1.8rem;
-      padding: 1.5rem 1.3rem;
-      margin-bottom: 2rem;
-      border: 1px solid rgba(192, 132, 252, 0.1);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .bio-panel:hover {
-      background: rgba(20, 10, 35, 0.6);
-      border-color: rgba(192, 132, 252, 0.3);
-      box-shadow: 0 20px 30px -15px rgba(0,0,0,0.6), 0 0 15px rgba(192, 132, 252, 0.15);
-    }
-
-    .bio-icon {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .bio-icon span {
-      background: linear-gradient(90deg, rgba(192, 132, 252, 0.2), rgba(232, 121, 249, 0.15));
-      padding: 0.3rem 0.8rem;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      color: var(--accent-1);
-      border: 1px solid rgba(192, 132, 252, 0.2);
-    }
-
-    .bio-text {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      font-weight: 400;
-    }
-
-    .actions {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.8rem;
-      padding: 1rem 1.2rem;
-      border-radius: 1.3rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      font-weight: 500;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
-      backdrop-filter: blur(10px);
-      letter-spacing: 0.3px;
-    }
-
-    .link-btn:hover {
-      background: rgba(192, 132, 252, 0.1);
-      border-color: rgba(192, 132, 252, 0.4);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 25px -10px rgba(192, 132, 252, 0.4);
-      color: #fff;
-    }
-
-    .primary-btn {
-      background: linear-gradient(105deg, rgba(192, 132, 252, 0.2) 0%, rgba(232, 121, 249, 0.15) 100%);
-      border-color: rgba(192, 132, 252, 0.4);
-      box-shadow: 0 8px 20px -8px rgba(192, 132, 252, 0.3);
-    }
-
-    .primary-btn:hover {
-      background: linear-gradient(105deg, rgba(192, 132, 252, 0.3) 0%, rgba(232, 121, 249, 0.25) 100%);
-      border-color: var(--accent-3);
-      box-shadow: 0 15px 30px -8px rgba(232, 121, 249, 0.5);
-    }
-
-    .apps-section {
-      width: 100%;
-      margin-top: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    .apps-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 0.2rem;
-      padding-left: 0.5rem;
-      text-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .app-card {
-      background: rgba(15, 5, 25, 0.5);
-      border: 1px solid rgba(192, 132, 252, 0.15);
-      border-radius: 1.5rem;
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .app-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(135deg, rgba(192, 132, 252, 0) 0%, rgba(232, 121, 249, 0) 100%);
-      transition: opacity 0.4s;
-      z-index: 0;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .app-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-3);
-      box-shadow: 0 15px 35px -10px rgba(192, 132, 252, 0.35);
-    }
-
-    .app-card:hover::before {
-      background: linear-gradient(135deg, rgba(192, 132, 252, 0.05) 0%, rgba(232, 121, 249, 0.08) 100%);
-      opacity: 1;
-    }
-
-    .app-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .app-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      box-shadow: 0 5px 15px rgba(232, 121, 249, 0.4);
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .app-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .app-info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app-info h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .app-info span {
-      font-size: 0.8rem;
-      color: var(--accent-2);
-      opacity: 0.9;
-    }
-
-    .app-desc-container {
-      position: relative;
-      z-index: 1;
-    }
-
-    .app-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      transition: color 0.3s;
-    }
-
-    .app-desc.expanded {
-      -webkit-line-clamp: unset;
-    }
-
-    .toggle-desc-btn {
-      background: none;
-      border: none;
-      color: var(--accent-1);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      margin-top: 0.4rem;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.2s, text-shadow 0.2s;
-    }
-
-    .toggle-desc-btn:hover {
-      color: var(--accent-3);
-      text-shadow: 0 0 8px rgba(232, 121, 249, 0.5);
-    }
-
-    .download-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      padding: 0.85rem;
-      margin-top: 0.5rem;
-      border-radius: 1rem;
-      background: rgba(192, 132, 252, 0.1);
-      border: 1px solid rgba(192, 132, 252, 0.3);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      position: relative;
-      z-index: 1;
-    }
-
-    .download-btn:hover {
-      background: linear-gradient(90deg, rgba(192, 132, 252, 0.2), rgba(232, 121, 249, 0.2));
-      border-color: var(--accent-3);
-      box-shadow: 0 8px 20px -5px rgba(232, 121, 249, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .web-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      padding: 0.85rem;
-      margin-top: 0.5rem;
-      border-radius: 1rem;
-      background: rgba(129, 140, 248, 0.08);
-      border: 1px solid rgba(129, 140, 248, 0.3);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      position: relative;
-      z-index: 1;
-    }
-
-    .web-btn:hover {
-      background: linear-gradient(90deg, rgba(129, 140, 248, 0.2), rgba(192, 132, 252, 0.2));
-      border-color: var(--accent-1);
-      box-shadow: 0 8px 20px -5px rgba(129, 140, 248, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .app-version {
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 0.4rem;
-      opacity: 0.75;
-      position: relative;
-      z-index: 1;
-    }
-
-    .fade-up {
-      animation: fadeUp 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    .d1 { animation-delay: 0.05s; }
-    .d2 { animation-delay: 0.15s; }
-    .d3 { animation-delay: 0.25s; }
-    .d4 { animation-delay: 0.35s; }
-    .d5 { animation-delay: 0.45s; }
-    .d6 { animation-delay: 0.55s; }
-
-    @keyframes fadeUp {
+    .brand::before, .channel span, .web span { display: inline-block; }
+    h1 { color: #f7eaff; }
+    ::selection { background: #72438e; color: #fff; }
+    .pause { display: none; }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    @media (max-width: 480px) {
-      .card {
-        padding: 2rem 1.2rem;
-        border-radius: 2rem;
-      }
-      .name { font-size: 1.9rem; }
+    @keyframes drift {
+      from { transform: translateY(3px) rotate(-1deg); }
+      to { transform: translateY(-3px) rotate(1deg); }
     }
-
-    button, button:focus, button:focus-visible,
-    .theme-toggle, .theme-toggle:focus, .theme-toggle:focus-visible {
+    @keyframes turn {
+      from { transform: rotate(-50deg); }
+      to { transform: rotate(0); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      header, .intro > *, .section-head, article, footer { animation: arrive .48s ease-out backwards; }
+      .intro > * { position: relative; }
+      h1, article:first-child { animation-delay: .06s; }
+      .intro p, article:nth-child(2) { animation-delay: .13s; }
+      .channel, article:nth-child(3) { animation-delay: .20s; }
+      .brand::before { animation: turn .7s ease-out; }
+      .floating-crystals { transform-origin: 50% 50%; animation: drift 5s ease-in-out infinite alternate; }
+      article, a, summary, summary::before, .channel span, .web span {
+        transition: transform .22s ease-out, border-color .22s, background-color .18s, color .18s;
+      }
+      a:active, summary:active { transform: scale(.97); }
+      details[open] > :is(p, dl) { animation: arrive .22s ease-out; }
+      .pause {
+        display: grid; place-items: center; position: absolute; right: .6rem; bottom: .6rem;
+        width: 44px; height: 44px; cursor: pointer; color: #e6cdff;
+      }
+      .pause input { position: absolute; opacity: 0; }
+      .pause span {
+        display: grid; place-items: center; width: 30px; height: 30px;
+        background: #211329; border: 1px solid #765289; border-radius: 50%;
+      }
+      .pause span::before { content: "Ⅱ"; font: bold .8rem system-ui; }
+      .pause input:checked + span::before { content: "▶"; }
+      .pause input:focus-visible + span { outline: 3px solid #c096ff; outline-offset: 3px; }
+      .hero:has(.pause input:checked) .floating-crystals { animation-play-state: paused; }
+      @media (hover: hover) and (pointer: fine) {
+        article:hover { transform: translateY(-4px); border-color: var(--tone); }
+        .channel:hover span, .web:hover span { transform: translate(2px, -2px); }
+        summary:hover, .apk:hover, header a:hover, footer a:hover { color: #e5b7ff; }
+      }
+    }
+    a:focus-visible, summary:focus-visible {
+      box-shadow: 0 0 0 2px #170e20, 0 0 0 4px #c096ff;
+    }
+    button,
+    button:focus,
+    button:focus-visible,
+    .theme-toggle,
+    .theme-toggle:focus,
+    .theme-toggle:focus-visible {
       outline: none !important;
       -webkit-tap-highlight-color: transparent !important;
     }
-    *:focus, *:focus-visible {
+    *:focus {
+      outline: none !important;
+    }
+    *:focus-visible {
       outline: none !important;
     }
     * {
@@ -527,126 +156,119 @@
     }
   </style>
 </head>
-<body>
-  <div class="bg-mesh">
-    <div class="bg-stars"></div>
-    <div class="bg-nebula"></div>
-  </div>
-
-  <main class="card">
-    <div class="avatar-group fade-up d1">
-      <div class="avatar-ring"></div>
-      <div class="avatar">
-        <img src="avatar.webp" alt="Михаил">
+<body id="top">
+  <header class="wrap">
+    <span class="brand">LiDECX</span>
+    <a href="#projects">Мои проекты ↓</a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <svg class="amethyst" viewBox="0 0 320 258" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="facet" x1="0" x2=".8" y1="0" y2="1">
+            <stop stop-color="#f8eaff"/>
+            <stop offset=".38" stop-color="#cba0fa"/>
+            <stop offset="1" stop-color="#7940af"/>
+          </linearGradient>
+          <linearGradient id="depth" x1="0" x2="1" y1="0" y2=".75">
+            <stop stop-color="#bf87ee"/>
+            <stop offset=".42" stop-color="#854db7"/>
+            <stop offset="1" stop-color="#42225f"/>
+          </linearGradient>
+          <g id="shard">
+            <path fill="url(#depth)" d="M0-94 32-52 27 35 0 67-27 39-35-43Z"/>
+            <path fill="url(#facet)" d="M0-94 9-45-15-32-35-43Z"/>
+            <path fill="#d2a4f6" d="M0-94 32-52 9-45Z"/>
+            <path fill="#63358f" d="m9-45 23-7-5 87-20 9Z"/>
+            <path fill="url(#facet)" d="m-35-43 20 11 2 82-14-11Z"/>
+            <path fill="#4a256b" d="m-13 50 20-6 20-9L0 67Z"/>
+            <path fill="none" stroke="#f5dcff" stroke-opacity=".65" d="M0-94 9-45-15-32l2 82M9-45 7 44"/>
+          </g>
+        </defs>
+        <g fill="#e1c0fc">
+          <path d="m65 52 2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM253 141l1.5 5.5 5.5 1.5-5.5 1.5-1.5 5.5-1.5-5.5-5.5-1.5 5.5-1.5Z"/>
+          <circle cx="220" cy="33" r="1.5"/><circle cx="49" cy="163" r="1"/>
+        </g>
+        <g class="floating-crystals">
+          <use href="#shard" transform="translate(113 150) rotate(-34) scale(.61)"/>
+          <use href="#shard" transform="translate(211 138) rotate(35) scale(.74)"/>
+          <use href="#shard" transform="translate(160 131) rotate(9) scale(1.16)"/>
+          <use href="#shard" transform="translate(130 188) rotate(-17) scale(.36)"/>
+        </g>
+      </svg>
+      <div class="intro">
+        <h1 id="name">Михаил</h1>
+        <p>Создаю сайты и приложения для повседневных задач. В веб-проектах работаю с HTML и JavaScript, пишу на Python и осваиваю Java для Android.</p>
+        <a class="channel" href="https://t.me/News_by_LiDECX" target="_blank" rel="noopener">Мой Telegram-канал <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-
-    <h1 class="name fade-up d2">Михаил</h1>
-    <div class="username fade-up d3">@LiDECX</div>
-
-    <div class="bio-panel fade-up d4">
-      <div class="bio-icon">
-        <span>Programming & Vibe Coding</span>
-      </div>
-      <div class="bio-text">
-        Создаю сайты и простые приложения. Работаю с HTML, JavaScript и Python. Развиваюсь в веб-разработке и постепенно расширяю навыки.
-      </div>
-    </div>
-
-    <div class="actions fade-up d5">
-      <a href="https://t.me/News_by_LiDECX" target="_blank" rel="noopener" class="link-btn primary-btn">
-        Мой канал
-      </a>
-    </div>
-
-    <div class="apps-section fade-up d6">
-      <h2 class="apps-title">Мои работы</h2>
-      
-      <div class="app-card">
-        <div class="app-header">
-          <div class="app-icon">
-            <img src="summer.webp" alt="">
-          </div>
-          <div class="app-info">
-            <h3>Лето</h3>
-            <span>Создано: 18 марта 2026</span>
-            <span>Обновлено: 4 августа 2026</span>
-          </div>
-        </div>
-        <div class="app-desc-container">
-          <div class="app-desc">Счётчик, который в реальном времени показывает, сколько дней, часов, минут и секунд осталось до лета (или до его конца, если лето уже идёт), с прогресс-барами сезонов, таймлайном «осень → зима → весна → лето», отдельным блоком баланса летних дней (сколько прошло и сколько осталось), списком достижимых целей-отметок и переключением светлой и тёмной темы.</div>
-          <button class="toggle-desc-btn" onclick="toggleText(this)">Показать полностью</button>
-        </div>
-        <a href="Лето.apk" class="download-btn" download>
-          Скачать APK
-        </a>
-        <a href="https://lidecx.github.io/summer" class="web-btn" target="_blank" rel="noopener">
-          Веб-версия
-        </a>
-        <div class="app-version">Версия 1.1</div>
-      </div>
-
-      <div class="app-card">
-        <div class="app-header">
-          <div class="app-icon">
-            <img src="oge.webp" alt="">
-          </div>
-          <div class="app-info">
-            <h3>ОГЭ 2026</h3>
-            <span>Создано: 1 мая 2026</span>
-            <span>Обновлено: 27 июня 2026</span>
-          </div>
-        </div>
-        <div class="app-desc-container">
-          <div class="app-desc">Справочник по экзаменам ОГЭ 2026 для 9«В» класса: показывает список из 25 учеников с их экзаменами (предмет, дата, место проведения), живой счётчик обратного отсчёта до ближайшего экзамена, персональные таймеры до каждого экзамена, позволяет закреплять нужных учеников и искать по фамилии, а также содержит страницу статистики по предметам, календарь всех экзаменов с датами и пунктами проведения и раздел с 7 темами оформления, сохраняющимися между сессиями.</div>
-          <button class="toggle-desc-btn" onclick="toggleText(this)">Показать полностью</button>
-        </div>
-        <a href="ОГЭ 2026.apk" class="download-btn" download>
-          Скачать APK
-        </a>
-        <a href="https://lidecx.github.io/oge" class="web-btn" target="_blank" rel="noopener">
-          Веб-версия
-        </a>
-        <div class="app-version">Версия 3.3</div>
-      </div>
-
-      <div class="app-card">
-        <div class="app-header">
-          <div class="app-icon">
-            <img src="timetable.webp" alt="">
-          </div>
-          <div class="app-info">
+      <label class="pause" title="Пауза анимации фона">
+        <input type="checkbox" aria-label="Пауза анимации фона">
+        <span aria-hidden="true"></span>
+      </label>
+    </section>
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-head"><h2 id="projects-title">Мои проекты</h2></div>
+      <div class="grid">
+        <article style="--tone: #ae79eb">
+          <div class="mast">
             <h3>Расписание</h3>
-            <span>Создано: 5 сентября 2026</span>
-            <span>Обновлено: 24 октября 2026</span>
+            <span class="version" aria-label="Версия 1.2">v1.2</span>
           </div>
-        </div>
-        <div class="app-desc-container">
-          <div class="app-desc">Показывает школьное расписание уроков на неделю с живым отслеживанием текущего момента: видно текущее время, дату и статус — какой урок идёт сейчас или будет следующим, сколько минут осталось до звонка, прогресс урока, подсветку актуальных строк и сообщение о выходном дне, а ещё можно переключать профиль обучения (соц-эконом или технологический), дни недели свайпом и выбирать между чёрной, белой или своей цветовой темой с сохранением настроек.</div>
-          <button class="toggle-desc-btn" onclick="toggleText(this)">Показать полностью</button>
-        </div>
-        <a href="Расписание.apk" class="download-btn" download>
-          Скачать APK
-        </a>
-        <a href="https://lidecx.github.io/timetable" class="web-btn" target="_blank" rel="noopener">
-          Веб-версия
-        </a>
-        <div class="app-version">Версия 1.2</div>
+          <p>Уроки на неделю, текущий предмет и время до звонка для двух профилей обучения.</p>
+          <details>
+            <summary aria-label="Подробнее о проекте «Расписание»">Подробнее</summary>
+            <p>Социально-экономический и технологический профили переключаются в настройках. Дни можно листать свайпом. Приложение отмечает текущий урок и выходные, запоминает профиль и выбранную цветовую тему.</p>
+            <dl>
+              <div><dt>Создано</dt><dd><time datetime="2026-09-05">5 сентября 2026</time></dd></div>
+              <div><dt>Обновлено</dt><dd><time datetime="2026-10-24">24 октября 2026</time></dd></div>
+            </dl>
+          </details>
+          <div class="actions">
+            <a class="web" href="https://lidecx.github.io/timetable" target="_blank" rel="noopener" aria-label="Веб-версия приложения «Расписание»">Веб-версия <span aria-hidden="true">↗</span></a>
+            <a class="apk" href="Расписание.apk" download aria-label="Скачать APK приложения «Расписание»">Скачать APK</a>
+          </div>
+        </article>
+        <article style="--tone: #d3a6f2">
+          <div class="mast">
+            <h3>Лето</h3>
+            <span class="version" aria-label="Версия 1.1">v1.1</span>
+          </div>
+          <p>Сколько времени осталось до лета? А когда оно наступит — сколько летних дней ещё впереди?</p>
+          <details>
+            <summary aria-label="Подробнее о проекте «Лето»">Подробнее</summary>
+            <p>Счётчик обновляется каждую секунду. На шкале сезонов видно, какая часть года прошла. Летом отдельно показаны прошедшие и оставшиеся дни. Есть промежуточные цели, светлая и тёмная темы.</p>
+            <dl>
+              <div><dt>Создано</dt><dd><time datetime="2026-03-18">18 марта 2026</time></dd></div>
+              <div><dt>Обновлено</dt><dd><time datetime="2026-08-04">4 августа 2026</time></dd></div>
+            </dl>
+          </details>
+          <div class="actions">
+            <a class="web" href="https://lidecx.github.io/summer" target="_blank" rel="noopener" aria-label="Веб-версия приложения «Лето»">Веб-версия <span aria-hidden="true">↗</span></a>
+            <a class="apk" href="Лето.apk" download aria-label="Скачать APK приложения «Лето»">Скачать APK</a>
+          </div>
+        </article>
+        <article style="--tone: #9262c7">
+          <div class="mast">
+            <h3>ОГЭ 2026</h3>
+            <span class="version" aria-label="Версия 3.3">v3.3</span>
+          </div>
+          <p>Календарь экзаменов для 9 «В» класса с датами, пунктами проведения и таймером до ближайшего экзамена.</p>
+          <details>
+            <summary aria-label="Подробнее о проекте «ОГЭ 2026»">Подробнее</summary>
+            <p>В справочнике 25 учеников. Можно найти ученика по фамилии, закрепить его и посмотреть таймеры по предметам. Есть общая статистика и семь тем оформления с сохранением выбора.</p>
+            <dl>
+              <div><dt>Создано</dt><dd><time datetime="2026-05-01">1 мая 2026</time></dd></div>
+              <div><dt>Обновлено</dt><dd><time datetime="2026-06-27">27 июня 2026</time></dd></div>
+            </dl>
+          </details>
+          <div class="actions">
+            <a class="web" href="https://lidecx.github.io/oge" target="_blank" rel="noopener" aria-label="Веб-версия приложения «ОГЭ 2026»">Веб-версия <span aria-hidden="true">↗</span></a>
+            <a class="apk" href="ОГЭ 2026.apk" download aria-label="Скачать APK приложения «ОГЭ 2026»">Скачать APK</a>
+          </div>
+        </article>
       </div>
-    </div>
+    </section>
   </main>
-
-  <script>
-    function toggleText(btn) {
-      const descElement = btn.previousElementSibling;
-      if (descElement.classList.contains('expanded')) {
-        descElement.classList.remove('expanded');
-        btn.textContent = 'Показать полностью';
-      } else {
-        descElement.classList.add('expanded');
-        btn.textContent = 'Свернуть';
-      }
-    }
-  </script>
+  <footer class="wrap"><span>© 2026 LiDECX</span><a href="#top">Наверх ↑</a></footer>
 </body>
 </html>
