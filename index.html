@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09070c">
   <meta name="description" content="Портфолио.">
-  <title>Михаил · LiDECX</title>
+  <title>LiDECX</title>
   <style>
     :root {
       color-scheme: dark;
@@ -87,7 +87,6 @@
     .brand::before, .channel span, .web span { display: inline-block; }
     h1 { color: #f7eaff; }
     ::selection { background: #72438e; color: #fff; }
-    .pause { display: none; }
     @keyframes arrive {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
@@ -114,19 +113,6 @@
       }
       a:active, summary:active { transform: scale(.97); }
       details[open] > :is(p, dl) { animation: arrive .22s ease-out; }
-      .pause {
-        display: grid; place-items: center; position: absolute; right: .6rem; bottom: .6rem;
-        width: 44px; height: 44px; cursor: pointer; color: #e6cdff;
-      }
-      .pause input { position: absolute; opacity: 0; }
-      .pause span {
-        display: grid; place-items: center; width: 30px; height: 30px;
-        background: #211329; border: 1px solid #765289; border-radius: 50%;
-      }
-      .pause span::before { content: "Ⅱ"; font: bold .8rem system-ui; }
-      .pause input:checked + span::before { content: "▶"; }
-      .pause input:focus-visible + span { outline: 3px solid #c096ff; outline-offset: 3px; }
-      .hero:has(.pause input:checked) .floating-crystals { animation-play-state: paused; }
       @media (hover: hover) and (pointer: fine) {
         article:hover { transform: translateY(-4px); border-color: var(--tone); }
         .channel:hover span, .web:hover span { transform: translate(2px, -2px); }
@@ -201,10 +187,6 @@
         <p>Создаю сайты и приложения для повседневных задач. В веб-проектах работаю с HTML и JavaScript, пишу на Python и осваиваю Java для Android.</p>
         <a class="channel" href="https://t.me/News_by_LiDECX" target="_blank" rel="noopener">Мой Telegram-канал <span aria-hidden="true">↗</span></a>
       </div>
-      <label class="pause" title="Пауза анимации фона">
-        <input type="checkbox" aria-label="Пауза анимации фона">
-        <span aria-hidden="true"></span>
-      </label>
     </section>
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="section-head"><h2 id="projects-title">Мои проекты</h2></div>
